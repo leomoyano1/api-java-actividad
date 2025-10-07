@@ -17,6 +17,7 @@ public class DemoApplication {
         productos.add(new Producto(1, "Laptop", 1200));
         productos.add(new Producto(2, "Mouse", 25));
         productos.add(new Producto(3, "Teclado", 75));
+        
     }
 
     public static void main(String[] args) {
@@ -56,6 +57,13 @@ public class DemoApplication {
     @PutMapping("/{id}")
     public void actualizarProducto(@PathVariable int id, @RequestBody Producto productoActualizado) {
         // Lógica para encontrar y actualizar el producto
+        productos.stream()
+            .filter(p -> p.id == id)
+            .findFirst()
+            .ifPresent(p -> {
+                p.nombre = productoActualizado.nombre;
+                p.precio = productoActualizado.precio;
+            });
     }
 
     // TAREA: Agregar un endpoint DELETE para eliminar un producto.
@@ -63,5 +71,6 @@ public class DemoApplication {
     @DeleteMapping("/{id}")
     public void eliminarProducto(@PathVariable int id) {
         // Lógica para encontrar y eliminar el producto
+        productos.removeIf(p -> p.id == id);
     }
 }
